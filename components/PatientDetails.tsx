@@ -127,28 +127,28 @@ export default function PatientDetails({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-4xl my-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50 overflow-y-auto">
+      <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-xl w-full max-w-4xl my-4 sm:my-8">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200">
-          <div>
-            <h2 className="text-2xl font-bold text-gray-800">Patient Details</h2>
+        <div className="flex items-center justify-between p-4 sm:p-5 md:p-6 border-b border-gray-200">
+          <div className="flex-1 min-w-0 pr-2">
+            <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800 truncate">Patient Details</h2>
             {patient && (
-              <p className="text-gray-600 mt-1">
+              <p className="text-gray-600 mt-1 text-xs sm:text-sm truncate">
                 {patient.name} - {patient.idCard}
               </p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            className="p-1.5 sm:p-2 rounded-lg hover:bg-gray-100 transition-colors flex-shrink-0"
           >
-            <X className="h-5 w-5 text-gray-600" />
+            <X className="h-4 w-4 sm:h-5 sm:w-5 text-gray-600" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-4 sm:p-5 md:p-6">
           {loading ? (
             <div className="flex items-center justify-center py-12">
               <Loader2 className="h-8 w-8 animate-spin text-teal-500" />
@@ -159,43 +159,43 @@ export default function PatientDetails({
               <p className="text-red-800">{error}</p>
             </div>
           ) : patient ? (
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               {/* Patient Info */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-gradient-to-br from-teal-50 to-blue-50 rounded-xl p-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="p-2 bg-teal-500 rounded-lg">
-                      <FileText className="h-5 w-5 text-white" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+                <div className="bg-gradient-to-br from-teal-50 to-blue-50 rounded-lg sm:rounded-xl p-3 sm:p-4">
+                  <div className="flex items-center space-x-2 sm:space-x-3">
+                    <div className="p-1.5 sm:p-2 bg-teal-500 rounded-lg">
+                      <FileText className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-600">Total Visits</p>
-                      <p className="text-2xl font-bold text-gray-800">
+                      <p className="text-xs sm:text-sm text-gray-600">Total Visits</p>
+                      <p className="text-xl sm:text-2xl font-bold text-gray-800">
                         {patient.visitCount || 0}
                       </p>
                     </div>
                   </div>
                 </div>
-                <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="p-2 bg-green-500 rounded-lg">
-                      <CheckCircle className="h-5 w-5 text-white" />
+                <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg sm:rounded-xl p-3 sm:p-4">
+                  <div className="flex items-center space-x-2 sm:space-x-3">
+                    <div className="p-1.5 sm:p-2 bg-green-500 rounded-lg">
+                      <CheckCircle className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-600">Free Visits Left</p>
-                      <p className="text-2xl font-bold text-gray-800">
+                      <p className="text-xs sm:text-sm text-gray-600">Free Visits Left</p>
+                      <p className="text-xl sm:text-2xl font-bold text-gray-800">
                         {remainingFreeVisits}
                       </p>
                     </div>
                   </div>
                 </div>
-                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="p-2 bg-blue-500 rounded-lg">
-                      <DollarSign className="h-5 w-5 text-white" />
+                <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg sm:rounded-xl p-3 sm:p-4">
+                  <div className="flex items-center space-x-2 sm:space-x-3">
+                    <div className="p-1.5 sm:p-2 bg-blue-500 rounded-lg">
+                      <DollarSign className="h-4 w-4 sm:h-5 sm:w-5 text-white" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-600">Default Charges</p>
-                      <p className="text-2xl font-bold text-gray-800">
+                      <p className="text-xs sm:text-sm text-gray-600">Default Charges</p>
+                      <p className="text-xl sm:text-2xl font-bold text-gray-800">
                         ${patient.charges || 0}
                       </p>
                     </div>
@@ -204,33 +204,33 @@ export default function PatientDetails({
               </div>
 
               {/* Record Visit Button */}
-              <div className="flex justify-end items-center space-x-3">
+              <div className="flex flex-col sm:flex-row justify-end items-stretch sm:items-center gap-2 sm:gap-3">
                 {patient.visitCount >= 3 && (
-                  <p className="text-sm text-red-600 font-medium">
+                  <p className="text-xs sm:text-sm text-red-600 font-medium text-center sm:text-left">
                     Maximum visit limit reached (3 visits)
                   </p>
                 )}
                 <button
                   onClick={() => setShowVisitForm(!showVisitForm)}
                   disabled={patient.visitCount >= 3}
-                  className={`flex items-center space-x-2 px-4 py-2 rounded-xl transition-all duration-200 ${
+                  className={`flex items-center justify-center space-x-2 px-3 sm:px-4 py-2 rounded-lg sm:rounded-xl transition-all duration-200 text-sm ${
                     patient.visitCount >= 3
                       ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
                       : 'bg-gradient-to-r from-teal-500 to-blue-500 text-white hover:from-teal-600 hover:to-blue-600'
                   }`}
                 >
-                  <Plus className="h-5 w-5" />
+                  <Plus className="h-4 w-4 sm:h-5 sm:w-5" />
                   <span>Record Visit</span>
                 </button>
               </div>
 
               {/* Visit Form */}
               {showVisitForm && patient.visitCount < 3 && (
-                <div className="bg-gray-50 rounded-xl p-4 border border-gray-200">
-                  <h3 className="font-semibold text-gray-800 mb-4">Record New Visit</h3>
-                  <form onSubmit={handleRecordVisit} className="space-y-4">
+                <div className="bg-gray-50 rounded-lg sm:rounded-xl p-3 sm:p-4 border border-gray-200">
+                  <h3 className="font-semibold text-gray-800 mb-3 sm:mb-4 text-sm sm:text-base">Record New Visit</h3>
+                  <form onSubmit={handleRecordVisit} className="space-y-3 sm:space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">
                         Notes
                       </label>
                       <textarea
@@ -238,13 +238,13 @@ export default function PatientDetails({
                         onChange={(e) =>
                           setVisitFormData({ ...visitFormData, notes: e.target.value })
                         }
-                        className="w-full text-black px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        className="w-full text-black px-3 sm:px-4 py-2 border border-gray-300 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
                         rows={3}
                         placeholder="Visit notes..."
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-xs sm:text-sm font-medium text-gray-700 mb-1 sm:mb-2">
                         Charges (if not free visit)
                       </label>
                       <input
@@ -258,25 +258,25 @@ export default function PatientDetails({
                         }
                         min="0"
                         step="0.01"
-                        className="w-full text-black px-4 py-2 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        className="w-full text-black px-3 sm:px-4 py-2 border border-gray-300 rounded-lg sm:rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
                         placeholder="0.00"
                       />
                     </div>
-                    <div className="flex items-center justify-end space-x-3">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3">
                       <button
                         type="button"
                         onClick={() => {
                           setShowVisitForm(false);
                           setVisitFormData({ notes: '', charges: 0 });
                         }}
-                        className="px-4 py-2 border border-gray-300 rounded-xl text-gray-700 hover:bg-gray-50"
+                        className="w-full sm:w-auto px-3 sm:px-4 py-2 border border-gray-300 rounded-lg sm:rounded-xl text-gray-700 hover:bg-gray-50 text-sm"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={submittingVisit}
-                        className="px-4 py-2 bg-teal-500 text-white rounded-xl hover:bg-teal-600 disabled:opacity-50 flex items-center space-x-2"
+                        className="w-full sm:w-auto px-3 sm:px-4 py-2 bg-teal-500 text-white rounded-lg sm:rounded-xl hover:bg-teal-600 disabled:opacity-50 flex items-center justify-center space-x-2 text-sm"
                       >
                         {submittingVisit && (
                           <Loader2 className="h-4 w-4 animate-spin" />
@@ -290,32 +290,32 @@ export default function PatientDetails({
 
               {/* Visits List */}
               <div>
-                <h3 className="text-lg font-semibold text-gray-800 mb-4">Visit History</h3>
+                <h3 className="text-sm sm:text-base md:text-lg font-semibold text-gray-800 mb-3 sm:mb-4">Visit History</h3>
                 {visits.length === 0 ? (
-                  <div className="text-center py-8 bg-gray-50 rounded-xl">
-                    <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-2" />
-                    <p className="text-gray-600">No visits recorded yet</p>
+                  <div className="text-center py-6 sm:py-8 bg-gray-50 rounded-lg sm:rounded-xl">
+                    <Calendar className="h-8 w-8 sm:h-12 sm:w-12 text-gray-400 mx-auto mb-2" />
+                    <p className="text-gray-600 text-sm sm:text-base">No visits recorded yet</p>
                   </div>
                 ) : (
-                  <div className="space-y-3">
+                  <div className="space-y-2 sm:space-y-3">
                     {visits.map((visit) => (
                       <div
                         key={visit.id}
-                        className="bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow"
+                        className="bg-white border border-gray-200 rounded-lg sm:rounded-xl p-3 sm:p-4 hover:shadow-md transition-shadow"
                       >
-                        <div className="flex items-start justify-between">
-                          <div className="flex-1">
-                            <div className="flex items-center space-x-3 mb-2">
-                              <span className="px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-sm font-medium">
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-0">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex flex-wrap items-center gap-2 mb-2">
+                              <span className="px-2 sm:px-3 py-1 bg-teal-100 text-teal-800 rounded-full text-xs sm:text-sm font-medium">
                                 Visit #{visit.visitNumber}
                               </span>
                               {visit.isFreeVisit && (
-                                <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                                <span className="px-2 sm:px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs sm:text-sm font-medium">
                                   Free Visit
                                 </span>
                               )}
                               <span
-                                className={`px-3 py-1 rounded-full text-sm font-medium ${
+                                className={`px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium ${
                                   visit.paid
                                     ? 'bg-green-100 text-green-800'
                                     : 'bg-yellow-100 text-yellow-800'
@@ -334,8 +334,8 @@ export default function PatientDetails({
                                 )}
                               </span>
                             </div>
-                            <p className="text-gray-600 mb-2">{visit.notes || 'No notes'}</p>
-                            <div className="flex items-center space-x-4 text-sm text-gray-500">
+                            <p className="text-gray-600 mb-2 text-xs sm:text-sm">{visit.notes || 'No notes'}</p>
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-4 gap-1 sm:gap-0 text-xs sm:text-sm text-gray-500">
                               <span>Charges: ${visit.charges}</span>
                               <span>{formatDate(visit.createdAt)}</span>
                             </div>
@@ -343,7 +343,7 @@ export default function PatientDetails({
                           {!visit.paid && !visit.isFreeVisit && (
                             <button
                               onClick={() => handleMarkPaid(visit.id)}
-                              className="ml-4 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors text-sm"
+                              className="w-full sm:w-auto px-3 sm:px-4 py-1.5 sm:py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors text-xs sm:text-sm"
                             >
                               Mark Paid
                             </button>

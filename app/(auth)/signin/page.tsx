@@ -5,6 +5,7 @@ import { Eye, EyeOff, Stethoscope, Shield, AlertCircle, CheckCircle, Mail, X } f
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { authAPI } from '@/lib/api';
+
 export default function ClinicLoginPage() {
   const router = useRouter();
   const [formData, setFormData] = useState({
@@ -78,7 +79,6 @@ export default function ClinicLoginPage() {
     setLoginError('');
     
     try {
-      // Call your backend API
       const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/login`, {
         method: 'POST',
         headers: {
@@ -90,7 +90,6 @@ export default function ClinicLoginPage() {
       const data = await response.json();
       
       if (!response.ok) {
-        // Handle validation errors from backend
         if (data.errors) {
           const backendErrors: Record<string, string> = {};
           data.errors.forEach((error: any) => {
@@ -103,20 +102,15 @@ export default function ClinicLoginPage() {
         return;
       }
       
-      // Login successful
       setLoginSuccess(true);
-      console.log('Login successful:', data);
       
-      // Store token and user data
       if (data.token) {
         localStorage.setItem('clinic_token', data.token);
         localStorage.setItem('clinic_user', JSON.stringify(data.user));
       }
       
-      // Reset form
       resetForm();
       
-      // Redirect after successful login
       setTimeout(() => {
         router.push('/dashboard');
       }, 1500);
@@ -136,14 +130,6 @@ export default function ClinicLoginPage() {
       password: '',
     });
     setErrors({});
-  };
-
-  // Demo login for testing
-  const handleDemoLogin = () => {
-    setFormData({
-      email: 'demo@clinic.com',
-      password: 'demo123',
-    });
   };
 
   // Handle forgot password
@@ -185,46 +171,46 @@ export default function ClinicLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-teal-50 via-white to-blue-50 flex items-center justify-center p-4">
-      <div className="max-w-md w-full space-y-8">
+    <div className="h-screen bg-gradient-to-br from-teal-50 via-white to-blue-50 flex items-center justify-center p-3 sm:p-4 overflow-hidden">
+      <div className="w-full max-w-md space-y-4 mx-auto">
         {/* Header */}
         <div className="text-center">
-          <div className="flex justify-center mb-4">
-            <div className="p-3 bg-linear-to-br from-teal-500 to-blue-500 rounded-2xl shadow-lg">
-              <Stethoscope className="h-10 w-10 text-white" />
+          <div className="flex justify-center mb-2">
+            <div className="p-2 bg-gradient-to-br from-teal-500 to-blue-500 rounded-xl shadow-lg">
+              <Stethoscope className="h-7 w-7 text-white" />
             </div>
           </div>
-          <h1 className="text-3xl font-bold text-gray-800">
+          <h1 className="text-2xl font-bold text-gray-800">
             Clinic<span className="text-teal-600">Care</span> Pro
           </h1>
-          <p className="mt-2 text-gray-600">
+          <p className="mt-1 text-sm text-gray-600">
             Sign in to access your clinic management dashboard
           </p>
         </div>
 
         {/* Success Message */}
         {loginSuccess && (
-          <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-center space-x-3 animate-pulse">
-            <CheckCircle className="h-5 w-5 text-green-600" />
+          <div className="bg-green-50 border border-green-200 rounded-lg p-3 flex items-center space-x-2 animate-pulse">
+            <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
             <div>
-              <p className="text-green-800 font-medium">Login Successful!</p>
-              <p className="text-green-600 text-sm">Redirecting to dashboard...</p>
+              <p className="text-green-800 font-medium text-sm">Login Successful!</p>
+              <p className="text-green-600 text-xs">Redirecting to dashboard...</p>
             </div>
           </div>
         )}
 
         {/* Main Card */}
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
-          <div className="p-8">
-            <div className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-800">Welcome Back</h2>
-              <p className="text-gray-600 mt-1">Please enter your credentials</p>
+        <div className="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-100">
+          <div className="p-5">
+            <div className="mb-4">
+              <h2 className="text-xl font-bold text-gray-800">Welcome Back</h2>
+              <p className="text-gray-600 mt-1 text-sm">Please enter your credentials</p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-4">
               {/* Email Field */}
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
                   Email Address
                 </label>
                 <div className="relative">
@@ -239,15 +225,15 @@ export default function ClinicLoginPage() {
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`block w-full pl-10 pr-3 py-3 border ${
+                    className={`block w-full pl-10 pr-3 py-2.5 border ${
                       errors.email ? 'border-red-300' : 'border-gray-300'
-                    } rounded-xl focus:ring-2 text-black outline-none focus:ring-teal-500 focus:border-transparent transition-all duration-200 bg-gray-50`}
+                    } rounded-xl focus:ring-2 text-black outline-none focus:ring-teal-500 focus:border-transparent transition-all duration-200 bg-gray-50 text-sm`}
                     placeholder="doctor@clinic.com"
                   />
                 </div>
                 {errors.email && (
-                  <div className="mt-2 flex items-center text-red-600 text-sm">
-                    <AlertCircle className="h-4 w-4 mr-1" />
+                  <div className="mt-1 flex items-center text-red-600 text-xs">
+                    <AlertCircle className="h-3 w-3 mr-1 flex-shrink-0" />
                     {errors.email}
                   </div>
                 )}
@@ -255,7 +241,7 @@ export default function ClinicLoginPage() {
 
               {/* Password Field */}
               <div>
-                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
                   Password
                 </label>
                 <div className="relative">
@@ -268,9 +254,9 @@ export default function ClinicLoginPage() {
                     type={showPassword ? 'text' : 'password'}
                     value={formData.password}
                     onChange={handleChange}
-                    className={`block w-full pl-10 pr-12 py-3 border ${
+                    className={`block w-full pl-10 pr-12 py-2.5 border ${
                       errors.password ? 'border-red-300' : 'border-gray-300'
-                    } rounded-xl focus:ring-2 text-black outline-none focus:ring-teal-500 focus:border-transparent transition-all duration-200 bg-gray-50`}
+                    } rounded-xl focus:ring-2 text-black outline-none focus:ring-teal-500 focus:border-transparent transition-all duration-200 bg-gray-50 text-sm`}
                     placeholder="••••••••"
                   />
                   <button
@@ -286,31 +272,19 @@ export default function ClinicLoginPage() {
                   </button>
                 </div>
                 {errors.password && (
-                  <div className="mt-2 flex items-center text-red-600 text-sm">
-                    <AlertCircle className="h-4 w-4 mr-1" />
+                  <div className="mt-1 flex items-center text-red-600 text-xs">
+                    <AlertCircle className="h-3 w-3 mr-1 flex-shrink-0" />
                     {errors.password}
                   </div>
                 )}
               </div>
 
-              {/* Forgot Password Link */}
-              {/* <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setShowForgotPassword(true)}
-                  className="text-sm text-teal-600 hover:text-teal-500 font-medium"
-                >
-                  Forgot Password?
-                </button>
-              </div> */}
-
-          
               {/* General Error Message */}
               {loginError && (
-                <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+                <div className="bg-red-50 border border-red-200 rounded-xl p-3">
                   <div className="flex items-center text-red-800">
-                    <AlertCircle className="h-5 w-5 mr-2" />
-                    <span className="font-medium">{loginError}</span>
+                    <AlertCircle className="h-4 w-4 mr-2 flex-shrink-0" />
+                    <span className="font-medium text-sm">{loginError}</span>
                   </div>
                 </div>
               )}
@@ -319,15 +293,15 @@ export default function ClinicLoginPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-medium text-white ${
+                className={`w-full flex justify-center items-center py-2.5 px-4 border border-transparent rounded-xl shadow-sm text-sm font-medium text-white ${
                   isLoading
                     ? 'bg-teal-400 cursor-not-allowed'
-                    : 'bg-linear-to-r from-teal-500 to-blue-500 hover:from-teal-600 hover:to-blue-600'
-                } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-all duration-200 transform hover:-translate-y-0.5`}
+                    : 'bg-gradient-to-r from-teal-500 to-blue-500 hover:from-teal-600 hover:to-blue-600'
+                } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-all duration-200`}
               >
                 {isLoading ? (
                   <>
-                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                       <path
                         className="opacity-75"
@@ -341,29 +315,28 @@ export default function ClinicLoginPage() {
                   'Sign in to Dashboard'
                 )}
               </button>
-
             </form>
 
             {/* Divider */}
-            <div className="mt-8 pt-6 border-t border-gray-200">
+            <div className="mt-4 pt-4 border-t border-gray-200">
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-gray-300"></div>
                 </div>
-                <div className="relative flex justify-center text-sm">
+                <div className="relative flex justify-center text-xs">
                   <span className="px-2 bg-white text-gray-500">New to ClinicCare?</span>
                 </div>
               </div>
 
-              {/* Register Link */}
-              <div className="mt-6 text-center">
+              {/* Register Link
+              <div className="mt-3 text-center">
                 <Link
-                    href="/signup"
-                  className="inline-flex items-center text-sm font-medium text-teal-600 hover:text-teal-500 group"
+                  href="/signup"
+                  className="inline-flex items-center text-xs font-medium text-teal-600 hover:text-teal-500 group"
                 >
                   Create account
                   <svg
-                    className="ml-2 h-4 w-4 transform group-hover:translate-x-1 transition-transform"
+                    className="ml-1 h-3 w-3 transform group-hover:translate-x-0.5 transition-transform"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -371,51 +344,47 @@ export default function ClinicLoginPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
                 </Link>
-              </div>
+              </div> */}
             </div>
           </div>
-
-        
         </div>
-
-      
       </div>
 
       {/* Forgot Password Modal */}
       {showForgotPassword && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-8 relative">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-3 sm:p-4 z-50">
+          <div className="bg-white rounded-xl sm:rounded-2xl shadow-xl w-full max-w-xs sm:max-w-sm md:max-w-md p-4 sm:p-6 md:p-8 relative mx-auto">
             <button
               onClick={() => {
                 setShowForgotPassword(false);
                 setForgotPasswordEmail('');
                 setForgotPasswordMessage(null);
               }}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
+              className="absolute top-2 right-2 sm:top-4 sm:right-4 text-gray-400 hover:text-gray-600"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4 sm:h-5 sm:w-5" />
             </button>
 
-            <div className="mb-6">
-              <div className="flex justify-center mb-4">
-                <div className="p-3 bg-teal-100 rounded-full">
-                  <Mail className="h-6 w-6 text-teal-600" />
+            <div className="mb-4 sm:mb-6">
+              <div className="flex justify-center mb-3 sm:mb-4">
+                <div className="p-2 sm:p-3 bg-teal-100 rounded-full">
+                  <Mail className="h-5 w-5 sm:h-6 sm:w-6 text-teal-600" />
                 </div>
               </div>
-              <h2 className="text-2xl font-bold text-gray-800 text-center">Reset Password</h2>
-              <p className="text-gray-600 mt-2 text-center text-sm">
+              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800 text-center">Reset Password</h2>
+              <p className="text-gray-600 mt-1 sm:mt-2 text-center text-xs sm:text-sm px-2">
                 Enter your email address and we'll send you a link to reset your password.
               </p>
             </div>
 
-            <form onSubmit={handleForgotPassword} className="space-y-4">
+            <form onSubmit={handleForgotPassword} className="space-y-3 sm:space-y-4">
               <div>
-                <label htmlFor="forgot-email" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="forgot-email" className="block text-sm font-medium text-gray-700 mb-1 sm:mb-2">
                   Email Address
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-teal-500" />
+                  <div className="absolute inset-y-0 left-0 pl-2 sm:pl-3 flex items-center pointer-events-none">
+                    <Mail className="h-4 w-4 sm:h-5 sm:w-5 text-teal-500" />
                   </div>
                   <input
                     id="forgot-email"
@@ -425,7 +394,7 @@ export default function ClinicLoginPage() {
                       setForgotPasswordEmail(e.target.value);
                       setForgotPasswordMessage(null);
                     }}
-                    className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl focus:ring-2 text-black outline-none focus:ring-teal-500 focus:border-transparent transition-all duration-200 bg-gray-50"
+                    className="block w-full pl-8 sm:pl-10 pr-3 py-2 sm:py-2.5 border border-gray-300 rounded-lg sm:rounded-xl focus:ring-2 text-black outline-none focus:ring-teal-500 focus:border-transparent transition-all duration-200 bg-gray-50 text-sm sm:text-base"
                     placeholder="your@email.com"
                     required
                   />
@@ -434,19 +403,19 @@ export default function ClinicLoginPage() {
 
               {forgotPasswordMessage && (
                 <div
-                  className={`rounded-xl p-4 flex items-start space-x-3 ${
+                  className={`rounded-lg sm:rounded-xl p-2 sm:p-3 md:p-4 flex items-start space-x-2 sm:space-x-3 ${
                     forgotPasswordMessage.type === 'success'
                       ? 'bg-green-50 border border-green-200'
                       : 'bg-red-50 border border-red-200'
                   }`}
                 >
                   {forgotPasswordMessage.type === 'success' ? (
-                    <CheckCircle className="h-5 w-5 text-green-600 mt-0.5 flex-shrink-0" />
+                    <CheckCircle className="h-4 w-4 sm:h-5 sm:w-5 text-green-600 mt-0.5 flex-shrink-0" />
                   ) : (
-                    <AlertCircle className="h-5 w-5 text-red-600 mt-0.5 flex-shrink-0" />
+                    <AlertCircle className="h-4 w-4 sm:h-5 sm:w-5 text-red-600 mt-0.5 flex-shrink-0" />
                   )}
                   <p
-                    className={`text-sm ${
+                    className={`text-xs sm:text-sm ${
                       forgotPasswordMessage.type === 'success' ? 'text-green-800' : 'text-red-800'
                     }`}
                   >
@@ -455,7 +424,7 @@ export default function ClinicLoginPage() {
                 </div>
               )}
 
-              <div className="flex space-x-3">
+              <div className="flex space-x-2 sm:space-x-3">
                 <button
                   type="button"
                   onClick={() => {
@@ -463,14 +432,14 @@ export default function ClinicLoginPage() {
                     setForgotPasswordEmail('');
                     setForgotPasswordMessage(null);
                   }}
-                  className="flex-1 px-4 py-3 border border-gray-300 rounded-xl text-gray-700 hover:bg-gray-50 transition-colors"
+                  className="flex-1 px-3 sm:px-4 py-2 sm:py-2.5 border border-gray-300 rounded-lg sm:rounded-xl text-gray-700 hover:bg-gray-50 transition-colors text-sm sm:text-base"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={forgotPasswordLoading}
-                  className={`flex-1 px-4 py-3 rounded-xl text-white font-medium transition-all ${
+                  className={`flex-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-white font-medium transition-all text-sm sm:text-base ${
                     forgotPasswordLoading
                       ? 'bg-teal-400 cursor-not-allowed'
                       : 'bg-gradient-to-r from-teal-500 to-blue-500 hover:from-teal-600 hover:to-blue-600'
@@ -484,11 +453,10 @@ export default function ClinicLoginPage() {
         </div>
       )}
 
-      {/* Decorative Elements */}
-      <div className="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden">
-        <div className="absolute top-10 left-10 w-64 h-64 bg-teal-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-        <div className="absolute bottom-10 right-10 w-64 h-64 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-linear-to-r from-teal-50 to-blue-50 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
+      {/* Decorative Elements - Reduced size */}
+      <div className="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
+        <div className="absolute top-5 left-5 w-32 h-32 bg-teal-100 rounded-full mix-blend-multiply filter blur-2xl opacity-15"></div>
+        <div className="absolute bottom-5 right-5 w-32 h-32 bg-blue-100 rounded-full mix-blend-multiply filter blur-2xl opacity-15"></div>
       </div>
     </div>
   );
